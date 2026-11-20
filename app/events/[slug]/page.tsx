@@ -8,7 +8,7 @@ import {
   MapPin,
   Sparkles,
 } from "lucide-react";
-import { EventGallery } from "@/components/EventGallery";
+import { EventMediaShowcase } from "@/components/EventMediaShowcase";
 import { Header } from "@/components/Header";
 import { Reveal } from "@/components/motion/Reveal";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
@@ -135,11 +135,25 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
       {
         "@type": "ImageGallery",
         name: `${event.title} photo gallery`,
-        associatedMedia: event.images.map((image) => ({
-          "@type": "ImageObject",
-          contentUrl: `${SITE_CONFIG.url}${image.src}`,
-          description: image.alt,
-        })),
+        associatedMedia: [
+          ...event.images.map((image) => ({
+            "@type": "ImageObject",
+            contentUrl: `${SITE_CONFIG.url}${image.src}`,
+            description: image.alt,
+          })),
+          ...(event.video
+            ? [
+                {
+                  "@type": "VideoObject",
+                  name: event.video.title,
+                  contentUrl: `${SITE_CONFIG.url}${event.video.src}`,
+                  thumbnailUrl: event.video.poster
+                    ? `${SITE_CONFIG.url}${event.video.poster}`
+                    : undefined,
+                },
+              ]
+            : []),
+        ],
       },
     ],
   };
@@ -161,9 +175,9 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
         />
 
         <section className="section bg-surface">
-          <div className="container grid gap-10 xl:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)] xl:items-start">
+          <div className="container grid gap-10 xl:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)] xl:items-start">
             <article className="overflow-hidden rounded-[var(--radius)] border border-line bg-white shadow-[0_14px_40px_rgba(15,41,68,0.06)]">
-              <div className="relative min-h-[clamp(240px,42vw,420px)] bg-surface">
+              <div className="relative aspect-[16/10] overflow-hidden bg-surface sm:aspect-[16/9]">
                 <Image
                   src={event.coverImage}
                   alt={event.coverImageAlt}
@@ -171,22 +185,36 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                   height={coverHeight}
                   priority
                   sizes="(max-width: 980px) 92vw, 60vw"
-                  className="h-full min-h-[clamp(240px,42vw,420px)] w-full object-cover"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
                 />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-navy/35 to-transparent"
+                />
+                <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
+                  <span className="rounded-full bg-white/92 px-3 py-1.5 text-[11px] font-bold tracking-[0.04em] text-brand uppercase backdrop-blur-md">
+                    {event.categoryLabel}
+                  </span>
+                  <span className="rounded-full bg-navy/70 px-3 py-1.5 text-[11px] font-bold tracking-[0.04em] text-white backdrop-blur-md">
+                    {event.date}
+                  </span>
+                </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 px-[clamp(22px,3vw,40px)] pt-[22px] text-xs font-bold uppercase tracking-[0.04em] text-[#8390a0]">
-                <span className="text-brand">{event.categoryLabel}</span>
-                <span aria-hidden="true">·</span>
-                <span>{event.date}</span>
-                <span aria-hidden="true">·</span>
-                <span>{SITE_CONFIG.name}</span>
-              </div>
-
-              <div className="px-[clamp(22px,3vw,40px)] pb-[clamp(28px,4vw,48px)] pt-5">
-                <div className="grid gap-4 text-base leading-[1.8] text-ink-soft">
-                  {event.description.map((paragraph) => (
-                    <p key={paragraph} className="m-0">
+              <div className="px-[clamp(22px,3vw,40px)] pb-[clamp(28px,4vw,48px)] pt-7">
+                <p className="m-0 text-xs font-bold tracking-[0.04em] text-[#8390a0] uppercase">
+                  {SITE_CONFIG.name}
+                </p>
+                <div className="mt-4 grid gap-4 text-base leading-[1.8] text-ink-soft">
+                  {event.description.map((paragraph, index) => (
+                    <p
+                      key={paragraph}
+                      className={
+                        index === 0
+                          ? "m-0 font-display text-[clamp(1.35rem,2.4vw,1.85rem)] font-extrabold leading-snug tracking-[-0.03em] text-ink"
+                          : "m-0"
+                      }
+                    >
                       {paragraph}
                     </p>
                   ))}
@@ -226,7 +254,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                       <CalendarDays size={18} aria-hidden="true" />
                     </span>
                     <div>
-                      <dt className="m-0 text-xs font-bold uppercase tracking-[0.04em] text-[#8390a0]">
+                      <dt className="m-0 text-xs font-bold tracking-[0.04em] text-[#8390a0] uppercase">
                         When
                       </dt>
                       <dd className="m-0 mt-1 text-sm font-semibold text-ink">
@@ -239,7 +267,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                       <MapPin size={18} aria-hidden="true" />
                     </span>
                     <div>
-                      <dt className="m-0 text-xs font-bold uppercase tracking-[0.04em] text-[#8390a0]">
+                      <dt className="m-0 text-xs font-bold tracking-[0.04em] text-[#8390a0] uppercase">
                         Where
                       </dt>
                       <dd className="m-0 mt-1 text-sm font-semibold text-ink">
@@ -265,27 +293,36 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
         </section>
 
         <section
-          className="section"
+          className="section relative overflow-hidden"
           aria-labelledby="event-photos-title"
         >
-          <div className="container">
-            <Reveal className="section-heading" y={36}>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-linear-to-b from-brand-soft/55 to-transparent"
+          />
+          <div className="container relative">
+            <Reveal className="section-heading centered" y={36}>
               <div className="eyebrow">
                 <span />
-                Gallery
+                Moments in motion
               </div>
               <h2 id="event-photos-title">
-                {event.images.length} photos from the celebration
+                {event.video
+                  ? "Highlights from the celebration"
+                  : `${event.images.length} photos from the celebration`}
               </h2>
-              <p className="!mx-0 text-left">
-                Tap any image to open the full gallery. Fresh memories from our
-                Ganesh Chaturthi celebration at S V Healthcare.
+              <p>
+                {event.video
+                  ? "Watch the celebration come alive, then explore the photos around it."
+                  : `Tap any image to open the full gallery from ${event.title}.`}
               </p>
             </Reveal>
 
-            <div className="mt-9">
-              <EventGallery images={event.images} title={event.title} />
-            </div>
+            <EventMediaShowcase
+              images={event.images}
+              title={event.title}
+              video={event.video}
+            />
           </div>
         </section>
 

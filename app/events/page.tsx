@@ -183,7 +183,7 @@ export default function EventsPage() {
               <h2 id="event-gallery-title">Explore our event gallery</h2>
               <p className="!mx-0 text-left">
                 Browse celebrations and team moments captured across the year,
-                starting with Ganesh Chaturthi 2026.
+                from Diwali to Ganesh Chaturthi and more.
               </p>
             </Reveal>
 

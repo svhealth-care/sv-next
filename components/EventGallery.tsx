@@ -60,11 +60,11 @@ export function EventGallery({ images, title }: EventGalleryProps) {
 
   return (
     <>
-      <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
         {images.map((image, index) => {
           const portrait = image.height >= image.width;
           return (
-            <div key={image.src} className="mb-4 break-inside-avoid">
+            <div key={image.src} className="min-w-0">
               <button
                 type="button"
                 onClick={() => setActiveIndex(index)}
@@ -78,8 +78,8 @@ export function EventGallery({ images, title }: EventGalleryProps) {
                   height={image.height}
                   sizes="(max-width: 640px) 92vw, (max-width: 1100px) 45vw, 30vw"
                   className={cn(
-                    "h-auto w-full object-cover transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
-                    portrait ? "min-h-70" : "min-h-45",
+                    "h-full w-full object-cover transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
+                    portrait ? "aspect-3/4 min-h-70" : "aspect-video min-h-45",
                   )}
                 />
                 <span className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy/35 via-transparent to-transparent opacity-0 transition group-hover:opacity-100 motion-reduce:transition-none" />

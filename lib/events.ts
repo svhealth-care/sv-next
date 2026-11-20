@@ -40,6 +40,12 @@ export type EventImage = {
   height: number;
 };
 
+export type EventVideo = {
+  src: string;
+  poster?: string;
+  title: string;
+};
+
 export type SiteEvent = {
   id: string;
   slug: string;
@@ -54,6 +60,7 @@ export type SiteEvent = {
   coverImage: string;
   coverImageAlt: string;
   images: EventImage[];
+  video?: EventVideo;
   highlights: string[];
   seoTitle: string;
   seoDescription: string;
@@ -61,8 +68,75 @@ export type SiteEvent = {
 };
 
 const ganeshBase = "/images/event_2026/ganesh_chaturthi";
+const diwaliBase = "/images/event_2026/diwali";
 
 export const siteEvents: SiteEvent[] = [
+  {
+    id: "diwali-celebration-2026",
+    slug: "diwali-celebration-2026",
+    title: "Diwali Celebration 2026",
+    excerpt:
+      "Celebrating togetherness and spreading happiness — our Diwali celebration brought the S V Healthcare team together in joy, positivity, and gratitude.",
+    description: [
+      "Celebrating Togetherness, Spreading Happiness!",
+      "Our Diwali celebration brought the S V Healthcare team together to embrace the festive spirit with joy, positivity, and gratitude.",
+      "A beautiful celebration of teamwork, unity, and new beginnings.",
+    ],
+    category: "festival",
+    categoryLabel: "Festival",
+    date: "20 Nov, 2026",
+    dateIso: "2026-11-20",
+    location: "S V Healthcare, Ahmedabad",
+    coverImage: `${diwaliBase}/cover.webp`,
+    coverImageAlt:
+      "S V Healthcare team celebrating Diwali together in traditional attire",
+    images: [
+      {
+        src: `${diwaliBase}/1.webp`,
+        alt: "S V Healthcare team posing together during Diwali celebration",
+        width: 1200,
+        height: 1600,
+      },
+      {
+        src: `${diwaliBase}/2.webp`,
+        alt: "Team togetherness and festive smiles at Diwali 2026",
+        width: 1200,
+        height: 1600,
+      },
+      {
+        src: `${diwaliBase}/3.webp`,
+        alt: "Colleagues in traditional attire celebrating Diwali at S V Healthcare",
+        width: 1200,
+        height: 1600,
+      },
+      {
+        src: `${diwaliBase}/4.webp`,
+        alt: "Memorable Diwali group photo from S V Healthcare",
+        width: 1200,
+        height: 1600,
+      },
+    ],
+    video: {
+      src: "/videos/event_2026/diwali.mp4",
+      poster: `${diwaliBase}/cover.webp`,
+      title: "Diwali celebration highlights at S V Healthcare",
+    },
+    highlights: [
+      "Festive togetherness across the S V Healthcare family",
+      "Traditional attire and Diwali spirit at the workplace",
+      "Moments of joy, positivity, and gratitude shared as one team",
+      "A celebration of teamwork, unity, and new beginnings",
+    ],
+    seoTitle: "Diwali Celebration 2026 - S V Healthcare Events",
+    seoDescription:
+      "See highlights from Diwali 2026 at S V Healthcare: team celebration, togetherness, and festive workplace culture in Ahmedabad.",
+    keywords: [
+      "Diwali S V Healthcare",
+      "SV Healthcare events",
+      "company Diwali celebration",
+      "Ahmedabad pharma team culture",
+    ],
+  },
   {
     id: "ganesh-chaturthi-2026",
     slug: "ganesh-chaturthi-2026",
