@@ -18,6 +18,14 @@ export const SITE_CONFIG = {
     mapsEmbedUrl:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.8146041006717!2d72.4994593!3d22.993844!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6facdf27e941dc21%3A0x70d01864273f3bc8!2sS%20V%20Healthcare!5e0!3m2!1sen!2sin!4v1786521831135!5m2!1sen!2sin",
   },
+  unitAddress: {
+    label: "Unit Address",
+    short:
+      "Pushkar Industrial and Logistics Park, Changodar, Gujarat",
+    full: "No: 157-158, 163-168, Pushkar Industrial and Logistics Park, Behind Satyam Mall, opp. IOC Petrol Pump, Changodar, Gujarat 382213",
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Pushkar+Industrial+and+Logistics+Park+Behind+Satyam+Mall+Changodar+Gujarat+382213",
+  },
   social: {
     facebook: "https://www.facebook.com/profile.php?id=100091656957036",
     instagram: "https://www.instagram.com/svhealthcare.in/",

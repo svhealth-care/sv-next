@@ -62,9 +62,16 @@ const officeChannels = [
     icon: Phone,
   },
   {
-    label: "Our Location",
+    label: "Corporate Office",
     value: SITE_CONFIG.address.full,
     href: SITE_CONFIG.address.mapsUrl,
+    external: true,
+    icon: MapPin,
+  },
+  {
+    label: SITE_CONFIG.unitAddress.label,
+    value: SITE_CONFIG.unitAddress.full,
+    href: SITE_CONFIG.unitAddress.mapsUrl,
     external: true,
     icon: MapPin,
   },
