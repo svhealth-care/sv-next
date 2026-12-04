@@ -77,6 +77,7 @@ const officeChannels = [
   },
   {
     label: SITE_CONFIG.internationalOffices[0].label,
+    company: SITE_CONFIG.internationalOffices[0].company,
     value: SITE_CONFIG.internationalOffices[0].full,
     href: SITE_CONFIG.internationalOffices[0].mapsUrl,
     external: true,
@@ -84,6 +85,7 @@ const officeChannels = [
   },
   {
     label: SITE_CONFIG.internationalOffices[1].label,
+    company: SITE_CONFIG.internationalOffices[1].company,
     value: SITE_CONFIG.internationalOffices[1].full,
     href: SITE_CONFIG.internationalOffices[1].mapsUrl,
     external: true,
@@ -196,6 +198,11 @@ export default function ContactUsPage() {
                       <Icon size={22} />
                     </span>
                     <strong>{channel.label}</strong>
+                    {"company" in channel && channel.company ? (
+                      <span className="contact-channel-company">
+                        {channel.company}
+                      </span>
+                    ) : null}
                     <span>{channel.value}</span>
                   </>
                 );

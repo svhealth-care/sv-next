@@ -31,7 +31,7 @@ export const SITE_CONFIG = {
       label: "United Kingdom Office",
       company: "Savel Medsol Ltd",
       short: "The IMEX Building, Hemel Hempstead, Hertfordshire",
-      full: "Savel Medsol Ltd, The IMEX Building 575-599, Maxted Road, Hemel Hempstead, Hertfordshire, HP2 7DX, England.",
+      full: "The IMEX Building 575-599, Maxted Road, Hemel Hempstead, Hertfordshire, HP2 7DX, England.",
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=The+IMEX+Building+575-599+Maxted+Road+Hemel+Hempstead+Hertfordshire+HP2+7DX+England",
     },
@@ -39,7 +39,7 @@ export const SITE_CONFIG = {
       label: "Dubai Office",
       company: "DEF Pharma FZCO",
       short: "Dubai Digital Park, Dubai Silicon Oasis",
-      full: "DEF Pharma FZCO, Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, United Arab Emirates.",
+      full: "Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, United Arab Emirates.",
       mapsUrl:
         "https://www.google.com/maps/search/?api=1&query=Building+A1+Dubai+Digital+Park+Dubai+Silicon+Oasis+Dubai+United+Arab+Emirates",
     },
