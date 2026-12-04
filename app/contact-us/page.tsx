@@ -76,6 +76,20 @@ const officeChannels = [
     icon: MapPin,
   },
   {
+    label: SITE_CONFIG.internationalOffices[0].label,
+    value: SITE_CONFIG.internationalOffices[0].full,
+    href: SITE_CONFIG.internationalOffices[0].mapsUrl,
+    external: true,
+    icon: MapPin,
+  },
+  {
+    label: SITE_CONFIG.internationalOffices[1].label,
+    value: SITE_CONFIG.internationalOffices[1].full,
+    href: SITE_CONFIG.internationalOffices[1].mapsUrl,
+    external: true,
+    icon: MapPin,
+  },
+  {
     label: "Mail Us",
     value: "fenil@svhealthcare.in",
     href: "mailto:fenil@svhealthcare.in",

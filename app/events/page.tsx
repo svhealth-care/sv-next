@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {
   ArrowRight,
+  BriefcaseBusiness,
   CalendarHeart,
   Handshake,
   MapPinned,
@@ -15,7 +16,7 @@ import { PageHero } from "@/components/PageHero";
 import { SiteFooter } from "@/components/SiteFooter";
 import { UtilityButtons } from "@/components/UtilityButtons";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { EVENT_CATEGORIES, featuredEvent, siteEvents } from "@/lib/events";
+import { EVENT_CATEGORIES, siteEvents } from "@/lib/events";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 const baseUrl = SITE_CONFIG.url;
@@ -23,9 +24,13 @@ const baseUrl = SITE_CONFIG.url;
 const pageTitle = "Events - S V Healthcare";
 const pageDescription =
   "Celebrating festivals, friendships, shared experiences, and the moments that make S V Healthcare a community.";
+const eventsHeroImage = "/images/event_2026/ganesh_chaturthi/6.webp";
+const eventsHeroImageAlt =
+  "S V Healthcare team celebrating Ganesh Chaturthi together";
 
 const categoryIcons = {
   festival: CalendarHeart,
+  business: BriefcaseBusiness,
   "get-together": Handshake,
   trip: MapPinned,
   dining: UtensilsCrossed,
@@ -52,10 +57,10 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: featuredEvent.coverImage,
+        url: eventsHeroImage,
         width: 1600,
         height: 900,
-        alt: featuredEvent.coverImageAlt,
+        alt: eventsHeroImageAlt,
       },
     ],
   },
@@ -63,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: pageTitle,
     description: pageDescription,
-    images: [featuredEvent.coverImage],
+    images: [eventsHeroImage],
   },
 };
 
@@ -121,8 +126,8 @@ export default function EventsPage() {
         <PageHero
           title="Events"
           description={pageDescription}
-          image={featuredEvent.coverImage}
-          imageAlt="S V Healthcare team events and celebrations"
+          image={eventsHeroImage}
+          imageAlt={eventsHeroImageAlt}
           breadcrumbs={[
             { label: "Home", href: "/" },
             { label: "Events" },
@@ -147,7 +152,7 @@ export default function EventsPage() {
               </p>
             </Reveal>
 
-            <Stagger className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+            <Stagger className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {EVENT_CATEGORIES.map((category) => {
                 const Icon = categoryIcons[category.id];
                 return (
