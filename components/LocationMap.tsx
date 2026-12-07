@@ -8,7 +8,7 @@ type LocationMapProps = {
 
 export function LocationMap({
   className,
-  title = `${SITE_CONFIG.name} office location — ${SITE_CONFIG.address.full}`,
+  title = `${SITE_CONFIG.name} office location, ${SITE_CONFIG.address.full}`,
 }: LocationMapProps) {
   return (
     <div className={cn("map-wrap", className)}>

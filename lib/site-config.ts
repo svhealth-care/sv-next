@@ -22,7 +22,7 @@ export const SITE_CONFIG = {
     label: "Manufacturing Unit Address",
     short:
       "Pushkar Industrial and Logistics Park, Changodar, Gujarat",
-    full: "No: 157-158, 163-168, Pushkar Industrial and Logistics Park, Behind Satyam Mall, opp. IOC Petrol Pump, Changodar, Gujarat 382213",
+    full: "No: 157-158, 163-168, Pushkar Industrial and Logistics Park, Behind Satyam Mall, opp. IOC Petrol Pump, Changodar - 382213, Gujarat, India.",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Pushkar+Industrial+and+Logistics+Park+Behind+Satyam+Mall+Changodar+Gujarat+382213",
   },

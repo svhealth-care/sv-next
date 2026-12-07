@@ -101,7 +101,7 @@ export function NewsletterForm() {
         {submitted ? (
           <>
             <CheckCircle2 size={14} />
-            Thanks — you&apos;re subscribed.
+            Thanks, you&apos;re subscribed.
           </>
         ) : error ? (
           <span className="newsletter-note-error">{error}</span>

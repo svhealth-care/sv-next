@@ -83,7 +83,7 @@ export const siteEvents: SiteEvent[] = [
     slug: "bsm-2026-kenya",
     title: "BSM 2026 Visit in Kenya",
     excerpt:
-      "Wrapping up a wonderful BSM 2026 visit in Nairobi — representing SFL Care at the Pharmexcil India-Kenya Pharma Business Meet with industry leaders and partners.",
+      "Wrapping up a wonderful BSM 2026 visit in Nairobi, representing SFL Care at the Pharmexcil India-Kenya Pharma Business Meet with industry leaders and partners.",
     description: [
       "Wrapping up a wonderful BSM 2026 visit in Kenya.",
       "Thankful to Pharmexcil (Pharmaceuticals Export Promotion Council of India) for organizing such a well-coordinated event.",
@@ -184,7 +184,7 @@ export const siteEvents: SiteEvent[] = [
     slug: "diwali-celebration-2026",
     title: "Diwali Celebration 2026",
     excerpt:
-      "Celebrating togetherness and spreading happiness — our Diwali celebration brought the S V Healthcare team together in joy, positivity, and gratitude.",
+      "Celebrating togetherness and spreading happiness. Our Diwali celebration brought the S V Healthcare team together in joy, positivity, and gratitude.",
     description: [
       "Celebrating Togetherness, Spreading Happiness!",
       "Our Diwali celebration brought the S V Healthcare team together to embrace the festive spirit with joy, positivity, and gratitude.",

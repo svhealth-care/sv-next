@@ -62,6 +62,12 @@ const officeChannels = [
     icon: Phone,
   },
   {
+    label: "Mail Us",
+    value: "fenil@svhealthcare.in",
+    href: "mailto:fenil@svhealthcare.in",
+    icon: Mail,
+  },
+  {
     label: "Corporate Office",
     value: SITE_CONFIG.address.full,
     href: SITE_CONFIG.address.mapsUrl,
@@ -90,12 +96,6 @@ const officeChannels = [
     href: SITE_CONFIG.internationalOffices[1].mapsUrl,
     external: true,
     icon: MapPin,
-  },
-  {
-    label: "Mail Us",
-    value: "fenil@svhealthcare.in",
-    href: "mailto:fenil@svhealthcare.in",
-    icon: Mail,
   },
 ] as const;
 

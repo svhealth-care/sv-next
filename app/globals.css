@@ -1499,6 +1499,14 @@ a.contact-channel-card:hover {
   text-transform: uppercase;
 }
 
+.contact-office-company {
+  margin-bottom: 2px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
 .contact-form {
   padding: 36px;
   color: var(--ink);

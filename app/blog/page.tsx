@@ -16,7 +16,7 @@ const pageTitle = "Blog - S V Healthcare";
 const pageDescription =
   "Learn diabetes causes and symptoms, different types, diabetes treatment options, prevention tips, and lifestyle changes for better health.";
 const listingDescription =
-  "Healthcare insights from S V Healthcare — diabetes causes and symptoms, diabetes treatment, women’s health, immunity, seasonal care, and pharma export guidance.";
+  "Healthcare insights from S V Healthcare on diabetes causes and symptoms, diabetes treatment, women’s health, immunity, seasonal care, and pharma export guidance.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -142,7 +142,7 @@ export default function BlogPage() {
               <h2 id="all-posts-title">Explore health & industry insights</h2>
               <p>
                 Practical guidance on wellness, women’s health, seasonal care,
-                and pharmaceutical export — written for patients, partners, and
+                and pharmaceutical export, written for patients, partners, and
                 healthcare professionals.
               </p>
             </Reveal>

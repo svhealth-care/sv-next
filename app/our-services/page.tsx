@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Mail, Phone } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { ContactVisitDetails } from "@/components/ContactVisitDetails";
 import { LocationMap } from "@/components/LocationMap";
 import { Header } from "@/components/Header";
 import { PageHero } from "@/components/PageHero";
@@ -319,13 +320,7 @@ export default function OurServicesPage() {
                     {SITE_CONFIG.contact.email}
                   </span>
                 </a>
-                <div>
-                  <MapPin />
-                  <span>
-                    <small>Visit us</small>
-                    {SITE_CONFIG.address.short}
-                  </span>
-                </div>
+                <ContactVisitDetails />
               </div>
             </Reveal>
             <Reveal delay={0.15} y={48}>

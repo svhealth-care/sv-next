@@ -6,7 +6,6 @@ import {
   Globe2,
   Leaf,
   Mail,
-  MapPin,
   PackageCheck,
   Phone,
   Pill,
@@ -14,6 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { ContactVisitDetails } from "@/components/ContactVisitDetails";
 import { LocationMap } from "@/components/LocationMap";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Header } from "@/components/Header";
@@ -365,13 +365,7 @@ export default function Home() {
                     {SITE_CONFIG.contact.email}
                   </span>
                 </a>
-                <div>
-                  <MapPin />
-                  <span>
-                    <small>Visit us</small>
-                    {SITE_CONFIG.address.short}
-                  </span>
-                </div>
+                <ContactVisitDetails />
               </div>
             </div>
             <ContactForm />

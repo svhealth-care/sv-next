@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Mail, Phone } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { ContactVisitDetails } from "@/components/ContactVisitDetails";
 import { Header } from "@/components/Header";
 import { Reveal } from "@/components/motion/Reveal";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
@@ -261,13 +262,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     {SITE_CONFIG.contact.email}
                   </span>
                 </a>
-                <div>
-                  <MapPin />
-                  <span>
-                    <small>Visit us</small>
-                    {SITE_CONFIG.address.short}
-                  </span>
-                </div>
+                <ContactVisitDetails />
               </div>
             </Reveal>
             <Reveal delay={0.15} y={48} scale={0.97}>
