@@ -22,9 +22,6 @@ export function ContactVisitDetails() {
           <MapPin />
           <span>
             <small>{office.label}</small>
-            {"company" in office && office.company ? (
-              <strong className="contact-office-company">{office.company}</strong>
-            ) : null}
             {office.address}
           </span>
         </a>
