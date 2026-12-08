@@ -7,7 +7,7 @@ import { PageHero } from "@/components/PageHero";
 import { SiteFooter } from "@/components/SiteFooter";
 import { UtilityButtons } from "@/components/UtilityButtons";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { blogPosts, featuredBlogPost } from "@/lib/blog-posts";
+import { blogPosts } from "@/lib/blog-posts";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 const baseUrl = SITE_CONFIG.url;
@@ -17,6 +17,8 @@ const pageDescription =
   "Learn diabetes causes and symptoms, different types, diabetes treatment options, prevention tips, and lifestyle changes for better health.";
 const listingDescription =
   "Healthcare insights from S V Healthcare on diabetes causes and symptoms, diabetes treatment, women’s health, immunity, seasonal care, and pharma export guidance.";
+const blogHeroImage = "/images/blog/blog-hero.webp";
+const blogHeroImageAlt = "S V Healthcare blog insights";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -40,10 +42,10 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: featuredBlogPost.image,
-        width: 1200,
-        height: 628,
-        alt: featuredBlogPost.imageAlt,
+        url: blogHeroImage,
+        width: 1600,
+        height: 900,
+        alt: blogHeroImageAlt,
       },
     ],
   },
@@ -51,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: pageTitle,
     description: pageDescription,
-    images: [featuredBlogPost.image],
+    images: [blogHeroImage],
   },
 };
 
@@ -121,8 +123,8 @@ export default function BlogPage() {
         <PageHero
           title="Blog"
           description={listingDescription}
-          image={featuredBlogPost.image}
-          imageAlt="S V Healthcare blog insights"
+          image={blogHeroImage}
+          imageAlt={blogHeroImageAlt}
           breadcrumbs={[
             { label: "Home", href: "/" },
             { label: "Blog" },

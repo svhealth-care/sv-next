@@ -1,4 +1,5 @@
 export const BLOG_SLUGS = [
+  "omega-3-fish-oil-benefits-uses-safety-guide",
   "calcium-magnesium-zinc-why-these-minerals-matter",
   "common-winter-health-problems-and-how-to-prevent-them",
   "air-pollution-and-respiratory-health-practical-protection-tips",

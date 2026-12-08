@@ -46,8 +46,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/export/export-hero.webp",
-        width: 528,
-        height: 750,
+        width: 1600,
+        height: 900,
         alt: "Top Pharma Export from India",
       },
     ],

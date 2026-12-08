@@ -2269,7 +2269,7 @@ a.contact-channel-card:hover {
 /* About page */
 .page-hero {
   position: relative;
-  min-height: 420px;
+  min-height: clamp(480px, 44vw, 580px);
   display: grid;
   align-items: end;
   overflow: hidden;
@@ -2279,6 +2279,7 @@ a.contact-channel-card:hover {
 
 .page-hero-image {
   object-fit: cover;
+  object-position: center;
 }
 
 .page-hero-overlay {
@@ -2721,7 +2722,7 @@ a.contact-channel-card:hover {
 
 @media (max-width: 900px) {
   .page-hero {
-    min-height: 380px;
+    min-height: clamp(420px, 60vw, 520px);
   }
 
   .page-hero-content {
@@ -2757,6 +2758,28 @@ a.contact-channel-card:hover {
 }
 
 @media (max-width: 640px) {
+  .page-hero {
+    min-height: clamp(440px, 86vw, 540px);
+  }
+
+  .page-hero-image {
+    object-position: 72% center;
+  }
+
+  .page-hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(4, 24, 45, 0.5) 0%,
+      rgba(4, 24, 45, 0.32) 32%,
+      rgba(4, 24, 45, 0.72) 72%,
+      rgba(4, 24, 45, 0.92) 100%
+    );
+  }
+
+  .page-hero-content {
+    padding: 60px 0 40px;
+  }
+
   .about-pillar-grid,
   .about-values-grid,
   .about-why-grid,
@@ -3765,12 +3788,14 @@ a.contact-channel-card:hover {
 .blog-detail-featured {
   position: relative;
   display: block;
-  min-height: clamp(240px, 42vw, 420px);
+  aspect-ratio: 1200 / 627;
+  min-height: 0;
   background: var(--surface);
 }
 
 .blog-detail-featured img {
   object-fit: cover;
+  object-position: center;
 }
 
 .blog-detail-meta {
