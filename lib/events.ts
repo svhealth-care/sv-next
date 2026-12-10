@@ -192,8 +192,8 @@ export const siteEvents: SiteEvent[] = [
     ],
     category: "festival",
     categoryLabel: "Festival",
-    date: "20 Nov, 2026",
-    dateIso: "2026-11-20",
+    date: "07 Nov, 2026",
+    dateIso: "2026-11-07",
     location: "S V Healthcare, Ahmedabad",
     coverImage: `${diwaliBase}/cover.webp`,
     coverImageAlt:
