@@ -12,7 +12,7 @@ import { AppLink } from "@/components/ui/AppLink";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import {
   getAllBlogSlugs,
-  getBlogPostBySlug,
+  getPublishedBlogPostBySlug,
   getRelatedBlogPosts,
 } from "@/lib/blog-posts";
 import { SITE_CONFIG } from "@/lib/site-config";
@@ -22,6 +22,7 @@ type BlogDetailPageProps = {
 };
 
 export const dynamicParams = false;
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return getAllBlogSlugs().map((slug) => ({ slug }));
@@ -31,7 +32,7 @@ export async function generateMetadata({
   params,
 }: BlogDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = getPublishedBlogPostBySlug(slug);
   if (!post) return {};
 
   return {
@@ -66,7 +67,7 @@ export async function generateMetadata({
 
 export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = getPublishedBlogPostBySlug(slug);
   if (!post) notFound();
 
   const related = getRelatedBlogPosts(post.slug);

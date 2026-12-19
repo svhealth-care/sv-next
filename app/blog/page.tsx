@@ -7,7 +7,7 @@ import { PageHero } from "@/components/PageHero";
 import { SiteFooter } from "@/components/SiteFooter";
 import { UtilityButtons } from "@/components/UtilityButtons";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { blogPosts } from "@/lib/blog-posts";
+import { getPublishedBlogPosts, type BlogPost } from "@/lib/blog-posts";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 const baseUrl = SITE_CONFIG.url;
@@ -57,65 +57,72 @@ export const metadata: Metadata = {
   },
 };
 
-const blogSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Blog",
-      "@id": `${baseUrl}/blog/#blog`,
-      name: pageTitle,
-      description: listingDescription,
-      url: `${baseUrl}/blog/`,
-      publisher: {
-        "@type": "Organization",
-        name: SITE_CONFIG.name,
-        url: baseUrl,
-      },
-      blogPost: blogPosts.map((post) => ({
-        "@type": "BlogPosting",
-        headline: post.title,
-        description: post.excerpt,
-        datePublished: post.dateIso,
-        image: `${baseUrl}${post.image}`,
-        url: `${baseUrl}${post.href}/`,
-        author: {
+export const revalidate = 3600;
+
+function getBlogSchema(posts: BlogPost[]) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": `${baseUrl}/blog/#blog`,
+        name: pageTitle,
+        description: listingDescription,
+        url: `${baseUrl}/blog/`,
+        publisher: {
           "@type": "Organization",
           name: SITE_CONFIG.name,
+          url: baseUrl,
         },
-      })),
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
+        blogPost: posts.map((post) => ({
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.excerpt,
+          datePublished: post.dateIso,
+          image: `${baseUrl}${post.image}`,
+          url: `${baseUrl}${post.href}/`,
+          author: {
+            "@type": "Organization",
+            name: SITE_CONFIG.name,
+          },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${baseUrl}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blog",
+            item: `${baseUrl}/blog/`,
+          },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        name: "S V Healthcare blog articles",
+        numberOfItems: posts.length,
+        itemListElement: posts.map((post, index) => ({
           "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${baseUrl}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Blog",
-          item: `${baseUrl}/blog/`,
-        },
-      ],
-    },
-    {
-      "@type": "ItemList",
-      name: "S V Healthcare blog articles",
-      numberOfItems: blogPosts.length,
-      itemListElement: blogPosts.map((post, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        url: `${baseUrl}${post.href}/`,
-        name: post.title,
-      })),
-    },
-  ],
-};
+          position: index + 1,
+          url: `${baseUrl}${post.href}/`,
+          name: post.title,
+        })),
+      },
+    ],
+  };
+}
 
 export default function BlogPage() {
+  const posts = getPublishedBlogPosts();
+  const blogSchema = getBlogSchema(posts);
+
   return (
     <>
       <Header />
@@ -149,7 +156,7 @@ export default function BlogPage() {
               </p>
             </Reveal>
 
-            <BlogPostGrid posts={blogPosts} />
+            <BlogPostGrid posts={posts} />
           </div>
         </section>
 

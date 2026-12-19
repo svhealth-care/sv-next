@@ -34,6 +34,28 @@ export const blogPosts: BlogPost[] = blogPostContents.map((post) => ({
   href: `/${post.slug}`,
 }));
 
+const PUBLISH_TIME_ZONE = "Asia/Kolkata";
+
+export function getPublishDateIso(now = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: PUBLISH_TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
+export function isBlogPostPublished(
+  post: Pick<BlogPost, "dateIso">,
+  now = new Date(),
+) {
+  return post.dateIso <= getPublishDateIso(now);
+}
+
+export function getPublishedBlogPosts(now = new Date()) {
+  return blogPosts.filter((post) => isBlogPostPublished(post, now));
+}
+
 export const featuredBlogPost = blogPosts[0];
 
 export function getAllBlogSlugs() {
@@ -44,14 +66,21 @@ export function getBlogPostBySlug(slug: string) {
   return blogPosts.find((post) => post.slug === slug);
 }
 
-export function getRelatedBlogPosts(slug: string, limit = 3) {
-  const current = getBlogPostBySlug(slug);
-  if (!current) return blogPosts.slice(0, limit);
+export function getPublishedBlogPostBySlug(slug: string, now = new Date()) {
+  const post = getBlogPostBySlug(slug);
+  if (!post || !isBlogPostPublished(post, now)) return undefined;
+  return post;
+}
 
-  const sameCategory = blogPosts.filter(
+export function getRelatedBlogPosts(slug: string, limit = 3, now = new Date()) {
+  const published = getPublishedBlogPosts(now);
+  const current = published.find((post) => post.slug === slug);
+  if (!current) return published.slice(0, limit);
+
+  const sameCategory = published.filter(
     (post) => post.slug !== slug && post.category === current.category,
   );
-  const others = blogPosts.filter(
+  const others = published.filter(
     (post) => post.slug !== slug && post.category !== current.category,
   );
 

@@ -1,4 +1,7 @@
 export const BLOG_SLUGS = [
+  "winter-health-guide-how-to-protect-your-family",
+  "vitamin-c-benefits-food-sources-supplementation",
+  "vitamin-d-benefits-sources-deficiency-symptoms-treatment-options",
   "omega-3-fish-oil-benefits-uses-safety-guide",
   "calcium-magnesium-zinc-why-these-minerals-matter",
   "common-winter-health-problems-and-how-to-prevent-them",

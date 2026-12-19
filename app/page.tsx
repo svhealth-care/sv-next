@@ -23,7 +23,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { UtilityButtons } from "@/components/UtilityButtons";
 import { AppLink } from "@/components/ui/AppLink";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { blogPosts } from "@/lib/blog-posts";
+import { getPublishedBlogPosts } from "@/lib/blog-posts";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 const baseUrl = SITE_CONFIG.url;
@@ -78,14 +78,18 @@ const benefits = [
   },
 ];
 
-const posts = blogPosts.slice(0, 3).map((post) => ({
-  image: post.image,
-  date: post.date,
-  title: post.title,
-  href: post.href,
-}));
+export const revalidate = 3600;
 
 export default function Home() {
+  const posts = getPublishedBlogPosts()
+    .slice(0, 3)
+    .map((post) => ({
+      image: post.image,
+      date: post.date,
+      title: post.title,
+      href: post.href,
+    }));
+
   return (
     <>
       <link

@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
-import { blogPosts } from "@/lib/blog-posts";
+import { getPublishedBlogPosts } from "@/lib/blog-posts";
 import { siteEvents } from "@/lib/events";
 import { products } from "@/lib/products";
 import { SITE_CONFIG } from "@/lib/site-config";
 
-export const dynamic = "force-static";
+export const revalidate = 3600;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date("2026-08-10");
@@ -79,7 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const blogPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+  const blogPages: MetadataRoute.Sitemap = getPublishedBlogPosts().map((post) => ({
     url: `${SITE_CONFIG.url}/${post.slug}/`,
     lastModified: new Date(post.dateIso),
     changeFrequency: "monthly",
